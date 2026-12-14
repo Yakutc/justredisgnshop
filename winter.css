@@ -1,0 +1,187 @@
+@font-face {
+  font-family: Oswald;
+  font-weight: 700;
+  font-display: swap;
+  src: url('./fonts/oswald.woff') format('woff');
+}
+:root:has(.storefront) {
+  --bg: #060e1e;
+  --surface: #0e1a2e;
+  --line: #233750;
+  --bright: #97d8ff;
+  --muted: #b2c5df;
+  --ice: #9fdbff;
+}
+::selection { color: #061423; background: #a7dfff; }
+input, textarea { caret-color: var(--ice); }
+.storefront .site-header { background: #060e1e; }
+.storefront .header-inner { min-height: 76px; gap: 16px; }
+.storefront .logo img, .admin-logo { width: 48px; height: 48px; border-radius: 50%; }
+.storefront .logo { font-size: .88rem; font-weight: 850; letter-spacing: -.025em; }
+.storefront .logo-shop { letter-spacing: .36em; font-size: .77rem; }
+.storefront .head-links { gap: clamp(15px,2.2vw,34px); font-size: .9rem; color: #d3e2f5; }
+.storefront .head-links a { padding-block: 12px; }
+.top-actions { display: flex; align-items: center; gap: 10px; }
+.top-actions .button { font-size: .87rem; min-height: 40px; padding-inline: 14px; }
+.top-actions .review svg { color: #ffcd73; }
+.top-actions .telegram { background: #1b82e8; }
+.winter-park {
+  position: relative;
+  background: linear-gradient(0deg,#060e1e 0%,#060e1e40 18%,transparent 40%),
+    linear-gradient(90deg,#030b1a99 5%,transparent 68%),url('./media/park.webp') center / cover;
+}
+.storefront .hero { margin-inline: auto; border: 0; grid-template-columns: 1fr 1fr; gap: 0; padding-block: 0; }
+.storefront .hero-copy { padding: clamp(32px,3.8vw,60px) 0; }
+.storefront .eyebrow { font-size: .75rem; letter-spacing: .15em; color: #b6e3ff; gap: 9px; }
+.storefront .eyebrow::before { display: none; }
+.storefront .hero h1 {
+  margin: 14px 0 18px;
+  font: 700 clamp(3.75rem,6.35vw,5.9rem)/1.045 Oswald, Impact, sans-serif;
+  letter-spacing: -.035em;
+  text-transform: uppercase;
+  transform: skewX(-6deg);
+  transform-origin: left bottom;
+}
+.storefront .hero h1 em { color: var(--ice); }
+.storefront .hero-intro { max-width: 39ch; color: #d6e5fa; text-wrap: pretty; }
+.storefront .hero .primary, .storefront .primary { color: #021729; background: var(--ice); }
+.storefront .specimen { border: none; background: none; border-radius: 0; align-self: stretch; position: relative; }
+.storefront .specimen-track { height: calc(100% - 86px); }
+.storefront .specimen-frame {
+  height: 100%; background: radial-gradient(ellipse closest-side, #97d8ff80, transparent);
+}
+.storefront .specimen-frame > img {
+  mix-blend-mode: normal;
+  filter: url(#studio) drop-shadow(0 16px 13px #00132eb3);
+  inset: 9% 4% auto;
+  width: 92%; height: 73%;
+}
+.storefront .specimen-frame:first-child > img { inset: 8% 0 auto; width: 100%; height: 82%; }
+.ornament { position: absolute; top: 0; left: 50%; width: 0; height: 15%; z-index: 1; pointer-events: none; }
+.ornament::before { content: ''; position: absolute; inset: 0 -2px; background: linear-gradient(90deg,#96562d,#ffe3a1,#a35720); }
+.ornament svg { position: absolute; top: 100%; width: clamp(85px,9vw,132px); transform: translate(-50%,-40%); filter: drop-shadow(1px 5px 4px #31000d88); }
+.storefront .plate, .storefront .plate .measure {
+  bottom: 5px; background: none; padding: 0; color: white; text-shadow: 0 1px 7px #021126;
+}
+.storefront .plate { display: flex; gap: 6px; align-items: baseline; left: 50%; transform: translateX(-50%); white-space: nowrap; max-width: none; }
+.storefront .plate span, .storefront .plate strong { font: 680 1.06rem/1.3 Inter,sans-serif; text-transform: none; color: white; letter-spacing:-.02em; }
+.storefront .plate .measure { position: static; color: #cfebff; font: 500 .87rem/1.3 Inter,sans-serif; text-transform: none; letter-spacing: 0; }
+.storefront .measure::before { content: '· '; }
+.storefront .specimen-picker {
+  width: min(94%,420px); margin: 10px auto 0;
+  background: #07162ee6; border: 1px solid #7998bd80;
+  padding: 4px; border-radius: 12px;
+}
+.storefront .specimen-picker button { color: #e6f4ff; min-height: 40px; }
+.storefront .specimen-picker button[aria-pressed=true], .storefront .filter[aria-pressed=true] {
+  background: var(--ice); border-color: var(--ice); color: #04182a;
+}
+.storefront .catalog { padding-block: 34px 60px; position: relative; }
+.tab-anchor { position: absolute; top: 0; }
+.storefront .catalog-heading { align-items: center; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+.sections { display: flex; align-items: center; gap: clamp(16px,2.3vw,32px); }
+.sections a {
+  position: relative; font: 700 clamp(1.25rem,2.15vw,2.02rem)/1.2 Oswald,sans-serif;
+  letter-spacing: -.02em; text-transform: uppercase; color: #9db1cb; padding: 5px 0;
+}
+.sections a[aria-current] { color: #fff; }
+.sections a[aria-current]::after {
+  content: ''; position: absolute; inset: auto 0 -22px; height: 3px; border-radius: 3px;
+  background: #8fd7ff;
+}
+.storefront .catalog-controls { align-items: center; }
+.storefront .product-cover { aspect-ratio: 1 / 1.17; max-height: 515px; background: #17191c; }
+.storefront .product-body { padding: clamp(16px,2vw,24px); }
+.storefront .product h3 { font-size: clamp(1.22rem,1.8vw,1.65rem); line-height: 1.2; letter-spacing: -.035em; }
+.storefront .product .price { font-size: 1.36rem; }
+.storefront .item-category { color: var(--ice); }
+.storefront .product .price-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 9px; }
+del { color: var(--muted); font-variant-numeric: tabular-nums; }
+.special {
+  position: absolute; left: 12px; top: 12px; font-size: .8rem; font-weight: 700; padding: 5px 10px;
+  border-radius: 6px; color: #241603; background: #ffdb96; pointer-events: none;
+}
+.service-description { white-space: pre-line; margin-top: 6px; font-size: 1rem; }
+.storefront .order {
+  background: linear-gradient(90deg,#071527f7 0%,#07152799 80%), url('./media/park.webp') center / cover;
+}
+.storefront .order .button { background: #081a31; }
+.storefront .part-request h2, .storefront .order h2, .storefront .part-heading h1 { letter-spacing: -.04em; }
+.detail-view { min-height: 100vh; display: flex; flex-direction: column; }
+.detail-view::before {
+  content: ''; position: absolute; inset: 0 0 auto; height: min(780px,100vh); z-index:-1;
+  background: linear-gradient(#060e1e40,#060e1ef5 75%,var(--bg)),url('./media/park.webp') 66% center / cover;
+}
+.detail-view .part-page { flex: 1; }
+.detail-view .part-detail { padding: clamp(16px,2.5vw,36px); border: 1px solid var(--line); border-radius: 18px; background: #071326ec; }
+.detail-view .part-detail:not(.has-photos) { max-width: 760px; }
+.detail-view .catalog-back { color: #fff; text-shadow: 0 1px 6px #000; }
+.snowfall { position: absolute; overflow: hidden; inset: 0; pointer-events: none; }
+.detail-view .snowfall { position: fixed; z-index: 3; }
+.snowfall i { position: absolute; left: 0; top: -25px; color: #e3f6ff; line-height:1; font-style: normal; }
+@media (hover:hover) {
+  .sections a:hover, .head-links a:hover { color: var(--ice); }
+  .storefront .telegram:hover { background:#1072cf; }
+  .storefront .hero .primary:hover { background:#d4efff; }
+}
+@media (max-width: 990px) {
+  .storefront .header-inner { flex-wrap: wrap; padding-top: 12px; row-gap: 5px; }
+  .storefront .head-links { display: flex; order: 3; width: 100%; justify-content: space-between; }
+  .storefront .search { flex-basis: 240px; }
+  .storefront .catalog-heading { gap: 18px; }
+  .storefront .specimen-frame { min-height: 0; }
+}
+@media (max-width: 740px) {
+  .storefront .logo { font-size: .75rem; gap: 8px; }
+  .storefront .logo-shop { font-size: .65rem; }
+  .storefront .logo img { width: 40px; height: 40px; }
+  .top-actions .button { padding: 0 10px; }
+  .top-actions .telegram span:last-child, .storefront .head-links a:last-child { display: none; }
+  .storefront .head-links { font-size: clamp(.73rem,3.45vw,.87rem); gap: 5px; }
+  .storefront .hero { grid-template-columns: 1fr; gap: 0; }
+  .winter-park { background-position: center, center, 65% 50%; }
+  .winter-park::before { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg,#02112eca, transparent 70%); }
+  .storefront .hero-copy { padding: 26px 0 0; }
+  .storefront .hero h1 { font-size: clamp(2.85rem,12.8vw,4.35rem); margin-block: 10px 12px; }
+  .storefront .hero-intro { font-size: .91rem; line-height: 1.45; max-width: 30ch; text-shadow: 0 1px 4px #020918; color: #fff; }
+  .storefront .hero .button { min-height: 44px; font-size: .875rem; }
+  .storefront .specimen { height: clamp(300px,81vw,385px); }
+  .storefront .specimen-track { height: calc(100% - 66px); }
+  .storefront .plate span, .storefront .plate strong { font-size: .93rem; }
+  .storefront .plate .measure { font-size: .76rem; }
+  .storefront .specimen-picker { width: min(100%,420px); margin-top: 6px; }
+  .storefront .specimen-frame > img { height: 72%; inset-block-start: 9%; }
+  .ornament::before { display: none; }
+  .ornament svg { width: 78px; }
+  .storefront .catalog { padding-block: 26px 34px; }
+  .storefront .catalog-heading { align-items: stretch; gap: 16px; border: none; padding: 0; }
+  .sections { justify-content: space-between; gap: 6px; border-bottom: 1px solid var(--line); }
+  .sections a { font-size: clamp(.93rem,4.15vw,1.38rem); padding: 5px 0 13px; }
+  .sections a[aria-current]::after { bottom: -1px; }
+  .storefront .search { flex-basis: auto; }
+  .storefront .catalog-controls { flex-direction: row; flex-wrap: wrap; margin-top: 12px; }
+  .storefront .filter, .storefront #sort { font-size: .81rem; }
+  .storefront .filter { padding: 6px 11px; }
+  .detail-view .part-detail { padding: 14px; }
+}
+@media (max-width: 580px) {
+  .storefront .products, .storefront .products:has(> .product:nth-child(2):last-child) { grid-template-columns: minmax(0,1fr); gap: 20px; }
+  .storefront .card-action { width: auto; }
+}
+@media (max-width: 365px) {
+  .storefront .header-inner { column-gap: 6px; }
+  .top-actions { gap: 6px; }
+  .top-actions .review svg { display: none; }
+  .storefront .specimen-picker button { font-size: .75rem; padding: 0; }
+  .sections a { font-size: 4vw; }
+  .storefront .head-links { font-size: 3.4vw; }
+}
+@media (max-width:380px) {
+  .storefront .plate span, .storefront .plate strong { font-size: .825rem; }
+  .storefront .plate .measure { font-size: .69rem; }
+}
+@media (min-width:741px) and (max-width:900px) {
+  .storefront .search { flex-basis: 210px; }
+  .sections a { font-size: 1.12rem; white-space: nowrap; }
+  .sections { gap: 14px; }
+}
