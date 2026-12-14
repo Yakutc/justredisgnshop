@@ -1,0 +1,14 @@
+{
+  "name": "justredisgnshop",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs && node scripts/github-pages.mjs",
+    "check": "node --check public/winter.mjs && node --check public/shared.mjs && node --check worker/index.js && node --check public/admin.mjs && node --check public/shop.mjs && node --check server.mjs && node --check worker/storage.js && node --check scripts/build.mjs && node --check public/photo.mjs && node --check listing.mjs && node --check part-page.mjs && node --check public/part.mjs && node --check scripts/catalog-transfer.mjs",
+    "start": "node --env-file-if-exists=.env server.mjs",
+    "test": "npm run build && node tests/worker.mjs"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
